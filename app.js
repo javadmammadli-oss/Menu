@@ -62,7 +62,10 @@
   // kremlər: dairədə şəkil + ad; basanda məlumat pəncərəsi açılır
   function renderCreams() {
     return `<div class="creams">` + (D.creams || []).map((c, i) =>
-      `<button class="cr-item" data-cr="${i}"><span class="cr-c" style="background-image:url('${c.img}');background-position:50% ${c.pos}%"></span><span class="cr-n">${c.name}</span><small>${c.brand}</small></button>`).join("") + `</div>`;
+      `<button class="cr-item" data-cr="${i}">` + (c.fit === "photo"
+        ? `<span class="cr-c photo" style="--img:url('${c.img}')"><img src="${c.img}" alt="" loading="lazy"></span>`
+        : `<span class="cr-c" style="background-image:url('${c.img}');background-position:50% ${c.pos}%"></span>`) +
+      `<span class="cr-n">${c.name}</span><small>${c.brand}</small></button>`).join("") + `</div>`;
   }
   // abunəliklər: yuxarıda megaSun kartı, altında abonement növləri
   const CROWN = '<svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
@@ -123,7 +126,7 @@
     const d = (sel, v) => { const el = poster.querySelector(sel); if (el) el.style.setProperty("--d", v); };
     d("#t1", 0); d("#t2", 1);
     d(".tabs", 2);
-    poster.querySelectorAll(".creams .cr-item").forEach((el, i) => el.style.setProperty("--d", 4 + i * 2));
+    poster.querySelectorAll(".creams .cr-item").forEach((el, i) => el.style.setProperty("--d", 4 + Math.min(i, 9) * 2));
     poster.querySelectorAll(".colx").forEach((col) =>
       col.querySelectorAll(".grp,.row").forEach((el, i) => el.style.setProperty("--d", 4 + i)));
     d(".mcard-wrap", 3);
@@ -188,7 +191,8 @@
     $("crimg").src = c.img;
     $("crbg").style.backgroundImage = `url('${c.img}')`;
     $("crinfo").innerHTML = `<div class="crbrand">${c.brand}</div><h2 class="crname">${c.name}</h2><div class="crtype">${t(c.type)}</div>` +
-      `<span class="crvol">${c.vol}</span><p class="crdesc">${t(c.desc)}</p><ul class="crfeats">${(c.feats[lang] || c.feats.az).map((f) => `<li>${f}</li>`).join("")}</ul>`;
+      `<span class="crvol">${c.vol}</span><p class="crdesc">${t(c.desc)}</p>` +
+      (c.feats ? `<ul class="crfeats">${(c.feats[lang] || c.feats.az).map((f) => `<li>${f}</li>`).join("")}</ul>` : "");
     const box = $("cr");
     box.classList.remove("hidden");
     void box.offsetWidth;

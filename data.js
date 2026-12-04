@@ -5,7 +5,7 @@
    =========================================================== */
 window.MENU_DATA = {
   brand: "megaSun",
-  version: "v18 · 20.11 21:00",                   // hər push-da avtomatik artır (bump.ps1), ekranın sağ aşağısında kiçik görünür
+  version: "v19 · 04.12 12:51",                   // hər push-da avtomatik artır (bump.ps1), ekranın sağ aşağısında kiçik görünür
   /* DİZAYN: "classic" = köhnə menyu (Solarium / Bar / Kremlər), "boutique" = yeni butik dizaynı. Dəyişib push etmək kifayətdir. Linkdə ?design=boutique ilə də sınaya bilərsən */
   design: "classic",
   currency: "₼",
@@ -146,7 +146,8 @@ window.MENU_DATA = {
     { name: "MegaSun Special", price: 5, preview: "media/ads/Ad8.webp" },
     { name: { az: "Kök şirəsi", ru: "Морковный сок", en: "Carrot juice" }, price: 6, preview: "media/ads/Ad11.webp" }
   ],
-  /* ---------- KREMLƏR (dairədə şəkil + ad; basanda məlumat). img: afişa, pos: dairədə şəklin şaquli yeri (%) ---------- */
+  /* ---------- KREMLƏR (dairədə şəkil + ad; basanda məlumat). img: afişa, pos: dairədə şəklin şaquli yeri (%).
+     fit: "photo" → şüşənin fotosu dairəyə tam sığdırılır (kənarları fotonun bulanıq fonu). feats istəyə bağlıdır ---------- */
   creams: [
     { img: "media/Ad1.png", pos: 50, name: "Game Over", brand: "Devoted Creations", vol: "251 ml",
       type: { az: "Ultra-tünd qara bronzlaşdırıcı losyon", ru: "Ультра-тёмный чёрный лосьон для загара", en: "Ultra-dark black tanning lotion" },
@@ -163,7 +164,59 @@ window.MENU_DATA = {
     { img: "media/Ad7.png", pos: 67, name: "Somewhere on a Beach", brand: "Devoted Creations", vol: "360 ml",
       type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
       desc: { az: "Hindistan cevizi yağı və dəniz itburnu giləmeyvəsi ilə zənginləşdirilmiş ani tünd bronzlaşdırıcı losyon (solarium və açıq havada).", ru: "Лосьон мгновенного тёмного загара с кокосовым маслом и облепихой (для солярия и улицы).", en: "Indoor/outdoor instant dark tanning lotion infused with coconut oil and sea buckthorn berry." },
-      feats: { az: ["Dərin, uzunmüddətli qaralma", "Qidalandırır və nəmləndirir", "Dərini yumşaldır və bərpa edir", "Təbii və bərabər bronzluq"], ru: ["Глубокий, стойкий загар", "Питает и увлажняет", "Смягчает и восстанавливает кожу", "Естественный и ровный бронзовый тон"], en: ["Deep, long-lasting tan", "Nourishes and moisturises", "Softens and restores the skin", "Natural, even bronze"] } }
+      feats: { az: ["Dərin, uzunmüddətli qaralma", "Qidalandırır və nəmləndirir", "Dərini yumşaldır və bərpa edir", "Təbii və bərabər bronzluq"], ru: ["Глубокий, стойкий загар", "Питает и увлажняет", "Смягчает и восстанавливает кожу", "Естественный и ровный бронзовый тон"], en: ["Deep, long-lasting tan", "Nourishes and moisturises", "Softens and restores the skin", "Natural, even bronze"] } },
+    /* --- dükandakı kremlər (foto). Şəkli yeniləmək üçün media/kremler/ qovluğunda eyni adlı faylı dəyiş (3:4 şaquli, şüşə ortada) --- */
+    { img: "media/kremler/salty-lime-slushie.webp", fit: "photo", name: "Salty Lime Slushie", brand: "Devoted Creations", vol: "540 ml",
+      type: { az: "Günəşdən sonra nəmləndirici", ru: "Увлажняющий крем после загара", en: "After-sun moisturizer" },
+      desc: { az: "Şirin aqava və kaktus suyu ilə. Manqo yağı, seramidlər və kalendula ekstraktı dərini yumşaldır və sakitləşdirir.", ru: "Со сладкой агавой и кактусовой водой. Масло манго, церамиды и экстракт календулы смягчают и успокаивают кожу.", en: "With sweet agave and cactus water. Mango butter, ceramides and calendula extract soften and soothe the skin." } },
+    { img: "media/kremler/sun-lotion-shimmer.webp", fit: "photo", name: "Sun Lotion with Shimmer", brand: "Devoted Creations", vol: "200 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Ultra parıltılı formula — dəriyə ani bronz parıltı verir.", ru: "Ультра-мерцающая формула — мгновенное бронзовое сияние кожи.", en: "Ultra-glittering formula for an instant bronze glow." } },
+    { img: "media/kremler/reef-havoc.webp", fit: "photo", name: "Reef Havoc", brand: "Devoted Creations", vol: "251 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Solarium və açıq hava üçün təbii bronzer. Dəniz mamırı, mavi yosun və dəniz itburnu ilə; iz və ləkə qoymur, döymə və rəngi solmadan qoruyur.", ru: "Натуральный бронзатор для солярия и улицы. С морским мхом, голубыми водорослями и облепихой; без разводов и пятен, защищает тату и цвет.", en: "Indoor/outdoor natural bronzer with sea moss, blue algae and sea buckthorn. Streak- and stain-free, with tattoo and colour fade protection." } },
+    { img: "media/kremler/ride-or-tide.webp", fit: "photo", name: "Ride or Tide", brand: "Devoted Creations", vol: "251 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Ulduz meyvəsi, C vitamini və elektrolitli kokos suyu ilə bronzlaşdırıcı losyon.", ru: "Бронзирующий лосьон с карамболой, витамином C и кокосовой водой с электролитами.", en: "Bronzing lotion with starfruit, vitamin C and electrolyte-enhanced coconut water." } },
+    { img: "media/kremler/caribbean-cool.webp", fit: "photo", name: "Caribbean Cool", brand: "Tanovations", vol: "330 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Tropik tünd təbii bronzer, Yamayka qara gənəgərçək yağı ilə.", ru: "Тропический натуральный бронзатор с ямайским чёрным касторовым маслом.", en: "Tropical dark natural bronzer with Jamaican black castor oil." } },
+    { img: "media/kremler/bel-air-bronzed.webp", fit: "photo", name: "Bel-Air Bronzed", brand: "Devoted Creations", vol: "360 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Parıltını artıran bronzer. Çiyələk, avokado, dəniz mamırı, hialuron turşusu və kokos yağı ilə.", ru: "Бронзатор, усиливающий сияние. С клубникой, авокадо, морским мхом, гиалуроновой кислотой и кокосовым маслом.", en: "Glow-boosting bronzer with strawberry, avocado, sea moss, hyaluronic acid and coconut oil." } },
+    { img: "media/kremler/honeymoon.webp", fit: "photo", name: "Honeymoon", brand: "Devoted Creations", vol: "360 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Solarium və açıq hava üçün ekzotik bronzer. Almaz peptidləri, C vitamini, kokos, hibiskus, manqo və ananas ilə.", ru: "Экзотический бронзатор для солярия и улицы. С алмазными пептидами, витамином C, кокосом, гибискусом, манго и ананасом.", en: "Indoor/outdoor exotic bronzer with diamond peptides, vitamin C, coconut, hibiscus, mango and pineapple." } },
+    { img: "media/kremler/bali-beach.webp", fit: "photo", name: "Bali Beach", brand: "Tanovations", vol: "325 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Kokoslu qara bronzer. Makadamiya yağı, cekfrut və quava ekstraktları ilə.", ru: "Чёрный бронзатор с кокосом, маслом макадамии, экстрактами джекфрута и гуавы.", en: "Coconut-infused black bronzer with macadamia nut oil, jackfruit and guava extracts." } },
+    { img: "media/kremler/black-velvet.webp", fit: "photo", name: "Black Velvet", brand: "Devoted Creations", vol: "362 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Ani aktivləşən, narıncı çalar verməyən matlaşdırıcı qara bronzer. Döyməni qoruyur — 2 saata 6 ton tünd.", ru: "Матирующий чёрный бронзатор мгновенного действия без оранжевого оттенка. Защищает тату — на 6 тонов темнее за 2 часа.", en: "Instant-activation, anti-orange mattifying black bronzer with tattoo protection — 6 shades darker in 2 hours." } },
+    { img: "media/kremler/made-in-miami.webp", fit: "photo", name: "Made in Miami", brand: "Ed Hardy Tanning", vol: "300 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Ekzotik qara bronzlaşdırıcı losyon. Qəhvə ekstraktı və C vitamini ilə sürətli nəticə.", ru: "Экзотический чёрный бронзирующий лосьон с экстрактом кофе и витамином C для быстрого результата.", en: "Exotic black bronzing lotion with coffee extracts and vitamin C for fast results." } },
+    { img: "media/kremler/hard-feelings.webp", fit: "photo", name: "Hard Feelings", brand: "Devoted Creations", vol: "360 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Ultra-tünd, kapsullaşdırılmış DHA bronzer. Moruq ketonları ilə tədricən tündləşən, parlaq nəticə.", ru: "Ультра-тёмный инкапсулированный DHA-бронзатор с малиновыми кетонами — постепенно темнеющий, сияющий результат.", en: "Ultra-dark encapsulated DHA bronzer with raspberry ketones for a gradually deepening, dewy result." } },
+    { img: "media/kremler/coconut-kisses.webp", fit: "photo", name: "Coconut Kisses Natural Glow", brand: "Tanovations", vol: "400 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "İz və ləkə qoymayan bronzer. Kokos seramidləri və hialuron turşusu ilə; narıncı çalara və döymənin solmasına qarşı.", ru: "Бронзатор без разводов и пятен с кокосовыми церамидами и гиалуроновой кислотой; против оранжевого оттенка и выцветания тату.", en: "Streak- and stain-free bronzer with coconut ceramides and hyaluronic acid; anti-orange with tattoo fade protection." } },
+    { img: "media/kremler/vault.webp", fit: "photo", name: "Vault", brand: "Devoted Creations", vol: "400 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Super kapsullaşdırılmış DHA bronzer. Moruq ketonu və rəngi saxlayan nəmləndirmə ilə uzunmüddətli nəticə.", ru: "Супер-инкапсулированный DHA-бронзатор с малиновым кетоном и увлажнением, фиксирующим цвет, для стойкого результата.", en: "Super encapsulated DHA bronzer with raspberry ketone and colour-lock hydration for extended results." } },
+    { img: "media/kremler/sun-honey.webp", fit: "photo", name: "Sun Honey", brand: "Devoted Creations", vol: "360 ml",
+      type: { az: "Tünd bronzlaşdırıcı losyon", ru: "Лосьон для тёмного загара", en: "Dark tanning lotion" },
+      desc: { az: "Parıltını artıran dəri ritualı. ATP kompleksi, qızıl dəniz yosunu, mis və almaz peptidləri ilə.", ru: "Ритуал для сияния кожи с ATP-комплексом, золотыми водорослями, медными и алмазными пептидами.", en: "Glow-enhancing skin ritual with ATP complex, golden seaweed, copper and diamond peptides." } },
+    { img: "media/kremler/west-coast-watermelon.webp", fit: "photo", name: "West Coast Watermelon", brand: "Devoted Creations", vol: "540 ml",
+      type: { az: "Nəmləndirici krem", ru: "Увлажняющий крем", en: "Moisturizer" },
+      desc: { az: "Qarpız ekstraktı, elektrolitlər və peptidlərlə yüngül, bütün günlük nəmləndirmə; qaralmanın rəngini canlandırır.", ru: "Лёгкое увлажнение на весь день с экстрактом арбуза, электролитами и пептидами; усиливает цвет загара.", en: "Weightless all-day hydration with watermelon extract, electrolytes and peptides; enhances tan colour." } },
+    { img: "media/kremler/collagenetics-spa.webp", fit: "photo", name: "Collagenetics Spa", brand: "Devoted Creations", vol: "540 ml",
+      type: { az: "Bərpaedici nəmləndirici", ru: "Восстанавливающий увлажняющий крем", en: "Restorative moisturizer" },
+      desc: { az: "Sakitləşdirici spa nəmləndiricisi. Kollagen itkisi əlamətlərinə qarşı, dərinin gənc görünüşünü dəstəkləyir.", ru: "Успокаивающее спа-увлажнение. Помогает бороться с признаками потери коллагена и поддерживает молодой вид кожи.", en: "Calming spa hydrator that helps address signs of collagen loss for a youthful appearance." } },
+    { img: "media/kremler/velvet-and-santal.webp", fit: "photo", name: "Velvet and Santal", brand: "Devoted Creations", vol: "540 ml",
+      type: { az: "Nəmləndirici krem", ru: "Увлажняющий крем", en: "Moisturizer" },
+      desc: { az: "Kəşmir yumşaqlığında nəmləndirmə. Kupuasu yağı və seramid kompleksi ilə.", ru: "Кашемировая мягкость и увлажнение с маслом купуасу и комплексом церамидов.", en: "Cashmere-soft hydration with cupuaçu butter and a ceramide complex." } }
   ],
   /* ---------- REKLAM SLAYDLARI ----------
      type: "html"  → aşağıdakı animasiyalı HTML/CSS slayd (class: "a-sun", "a-promo", "a-vit")
