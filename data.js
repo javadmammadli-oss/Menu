@@ -5,11 +5,10 @@
    =========================================================== */
 window.MENU_DATA = {
   brand: "megaSun",
-  version: "v20 · 26.12 15:00",                   // hər push-da avtomatik artır (bump.ps1), ekranın sağ aşağısında kiçik görünür
+  version: "v21 · 26.12 15:22",                   // hər push-da avtomatik artır (bump.ps1), ekranın sağ aşağısında kiçik görünür
   currency: "₼",
   idleSeconds: 45,                 // toxunulmasa neçə saniyədən sonra reklam başlasın
   reloadAt: "04:00",               // hər gün bu saatda səhifə özünü yeniləyir
-  testButton: true,                // MÜVƏQQƏTİ: sol altda "▶ Reklam" düyməsi (reklamı dərhal test etmək üçün). Söndürmək: false
   night: null, // gecə qaralması söndürülüb. Yandırmaq üçün: { from: "00:00", to: "09:00", dim: 0.85 }
 
   /* TEST LÖVHƏSİ: yenilənmə vaxtını ölçmək üçün. Silmək üçün: banner: null */
@@ -31,7 +30,7 @@ window.MENU_DATA = {
     free:     { az: "Pulsuz",    ru: "Бесплатно", en: "Free" },
     preview:  { az: "Bax",       ru: "Вид",       en: "View" },
     info:     { az: "Info",      ru: "Инфо",      en: "Info" },
-    touch:    { az: "Menyu üçün toxunun", ru: "Коснитесь для меню", en: "Touch for menu" },
+    touch:    { az: "Menyu üçün ortaya toxunun", ru: "Для меню коснитесь центра", en: "Touch the centre for menu" },
     note:     { az: "Qiymətlər manatla göstərilib", ru: "Цены указаны в манатах", en: "Prices are in AZN" }
   },
 

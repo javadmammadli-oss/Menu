@@ -208,7 +208,7 @@
   $("pv").addEventListener("click", closePreview);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closePreview(); closeCream(); } });
   /* ---------- ADS ---------- */
-  let adOn = false, adTimer = null, adIdx = 0;
+  let adOn = false, adTimer = null, adIdx = 0, adClosedAt = 0;
 
   function buildSlides() {
     $("slides").innerHTML = D.ads.map((a) => {
@@ -253,7 +253,6 @@
   function showSlide(i) {
     loadPosters(i);
     const els = $("slides").children;
-    const cnt = $("adcount"); if (cnt) cnt.textContent = (i + 1) + " / " + els.length;
     for (let k = 0; k < els.length; k++) {
       const on = k === i;
       // köhnə slayd solarkən animasiyası sıçramasın deyə 1.4 san "out" saxlanılır
@@ -280,7 +279,7 @@
   }
 
   function stopAd() {
-    adOn = false;
+    adOn = false; adClosedAt = Date.now();
     clearTimeout(adTimer);
     $("ad").classList.add("hidden");
     $("slides").innerHTML = "";
@@ -292,31 +291,36 @@
 
   /* ---------- IDLE ---------- */
   let last = Date.now();
+  /* Reklam açıqkən gizli zonalar (ekranda düymə görünmür):
+     ekranın solu → əvvəlki slayd, sağı → növbəti slayd, ortası → menyuya qayıt */
+  const SIDE = 0.3;   // hər yan zonanın eni (ekran eninin hissəsi)
+  const justClosed = () => Date.now() - adClosedAt < 700;   // reklamı bağlayan toxunuş menyudakı düyməyə "keçməsin"
   const touch = (e) => {
     last = Date.now();
-    if (adOn && e.target.closest && e.target.closest(".adnav")) return;   // test düymələri reklamı bağlamasın
-    if (adOn) { e.preventDefault(); e.stopPropagation(); stopAd(); }
+    if (!adOn) { if (e.type === "touchstart" && justClosed()) e.preventDefault(); return; }
+    e.preventDefault(); e.stopPropagation();
+    if (e.type === "touchstart" && window.PointerEvent) return;   // eyni toxunuş pointerdown-da artıq işlənib
+    if (e.type === "keydown") {
+      if (e.key === "ArrowLeft") navAd(-1); else if (e.key === "ArrowRight") navAd(1); else stopAd();
+      return;
+    }
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) / window.innerWidth;
+    if (x < SIDE) navAd(-1); else if (x > 1 - SIDE) navAd(1); else stopAd();
   };
   ["pointerdown", "touchstart", "keydown"].forEach((ev) =>
     document.addEventListener(ev, touch, { capture: true, passive: false }));
-  // reklamdan çıxış toxunuşu menyudakı düyməyə "keçməsin"
   document.addEventListener("click", (e) => {
-    if (!adOn) return;
-    e.stopPropagation(); e.preventDefault();
-    const nb = e.target.closest && e.target.closest(".adnav");
-    if (nb) navAd(nb.dataset.d);
+    if (adOn || justClosed()) { e.stopPropagation(); e.preventDefault(); }
   }, true);
 
-  /* TEST: reklam slaydları arasında keçid (◀ ▶ ✕). testButton: false olanda görünmür */
+  // reklam slaydları arasında keçid: -1 əvvəlki, 1 növbəti
   function navAd(d) {
-    if (d === "x") { stopAd(); return; }
     const n = $("slides").children.length;
     if (!n) return;
     clearTimeout(adTimer);
-    adIdx = (adIdx + Number(d) + n) % n;
+    adIdx = (adIdx + d + n) % n;
     showSlide(adIdx);
   }
-  if (!D.testButton) { const nav = $("adnav"); if (nav) nav.remove(); }
 
   setInterval(() => {
     if (!adOn && Date.now() - last > D.idleSeconds * 1000) startAd();
@@ -372,14 +376,8 @@
   // kontekst menyusunu və uzun basmanı blokla
   document.addEventListener("contextmenu", (e) => { if (!/[?&]inspect=1/.test(location.search)) e.preventDefault(); });   // kioskda sağ klik bağlıdır; inspect üçün ?inspect=1
 
-  /* TEST DÜYMƏSİ: reklamı dərhal göstərir. Söndürmək üçün data.js-də testButton: false */
-  if (D.testButton) {
-    const tb = document.createElement("button");
-    tb.id = "testad";
-    tb.textContent = "▶ Reklam";
-    tb.addEventListener("click", (e) => { e.stopPropagation(); startAd(); });
-    document.body.appendChild(tb);
-  }
+  /* GİZLİ DÜYMƏ: megaSun loqosuna basanda reklam dərhal başlayır (ekranda ayrıca düymə yoxdur) */
+  document.querySelector("#poster .logo").addEventListener("click", startAd);
 
   if (D.banner) {
     const p = (n) => String(n).padStart(2, "0"), d = new Date();
