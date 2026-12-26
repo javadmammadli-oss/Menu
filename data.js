@@ -5,9 +5,7 @@
    =========================================================== */
 window.MENU_DATA = {
   brand: "megaSun",
-  version: "v19 · 04.12 12:51",                   // hər push-da avtomatik artır (bump.ps1), ekranın sağ aşağısında kiçik görünür
-  /* DİZAYN: "classic" = köhnə menyu (Solarium / Bar / Kremlər), "boutique" = yeni butik dizaynı. Dəyişib push etmək kifayətdir. Linkdə ?design=boutique ilə də sınaya bilərsən */
-  design: "classic",
+  version: "v20 · 26.12 15:00",                   // hər push-da avtomatik artır (bump.ps1), ekranın sağ aşağısında kiçik görünür
   currency: "₼",
   idleSeconds: 45,                 // toxunulmasa neçə saniyədən sonra reklam başlasın
   reloadAt: "04:00",               // hər gün bu saatda səhifə özünü yeniləyir
@@ -19,53 +17,6 @@ window.MENU_DATA = {
 
   /* Sol paneldəki şəkil (media qovluğunda). Şəkil istəmirsənsə: cover: { image: "" } */
   cover: { image: "media/cover.webp" },
-  /* ---------- BUTİK DİZAYNI (tək səhifə, 3:4). Qiymətləri/mətnləri burada dəyiş. Bu blok silinsə köhnə menyu qayıdır ---------- */
-  boutique: {
-    /* Mətn: ya sadə sətir (bütün dillərdə eyni), ya da { az: "...", ru: "...", en: "..." } */
-    sessions: {
-      title: { az: "Solarium Sessions", ru: "Сеансы солярия", en: "Solarium Sessions" },
-      unit: { az: "dəqiqə", ru: "минут", en: "minutes" },
-      rows: [[5, "10 AZN"], [10, "18 AZN"], [15, "25 AZN"], [20, "32 AZN"]],     // [dəqiqə, qiymət]
-      notes: [
-        ["chat",  { az: "İlk seans üçün konsultasiya — pulsuz və məcburidir.", ru: "Консультация перед первым сеансом — бесплатно и обязательно.", en: "Consultation before the first session — free and mandatory." }],
-        ["clock", { az: "Seanslar arasında minimum 24 saat fasilə.", ru: "Минимальный перерыв между сеансами — 24 часа.", en: "Minimum 24 hours between sessions." }]
-      ]
-    },
-    packages: [
-      { name: { az: "Abonement №1", ru: "Абонемент №1", en: "Membership №1" }, price: "100 AZN", bonus: { az: "+ 40 AZN bonus", ru: "+ 40 AZN бонус", en: "+ 40 AZN bonus" } },
-      { name: { az: "Abonement №2", ru: "Абонемент №2", en: "Membership №2" }, price: "200 AZN", bonus: { az: "+ 100 AZN bonus", ru: "+ 100 AZN бонус", en: "+ 100 AZN bonus" } },
-      { name: { az: "VIP Abonement", ru: "VIP абонемент", en: "VIP Membership" }, icon: "crown", price: "200 AZN",
-        sub: { az: "(məhdud sayda)", ru: "(ограниченно)", en: "(limited)" }, bonus: { az: "+ 150 AZN bonus", ru: "+ 150 AZN бонус", en: "+ 150 AZN bonus" } }
-    ],
-    creams: {
-      left:  [["Ride or Tide", "115 AZN"], ["Going Tropik", "115 AZN"], ["Caribbean Cool", "115 AZN"], ["Game Over", "115 AZN"], ["Sunshine Superstar", "125 AZN"]],
-      right: [["Somewhere on a Beach", "125 AZN"], ["Bali Beach", "125 AZN"], ["Bahama Bronzer", "125 AZN"], ["Neon Rose", "125 AZN"], ["Color Karma", "135 AZN"], ["Sunset Strip", "135 AZN"]],
-      samples: ["15 ml — 10 AZN", "6 ml — 6 AZN"]
-    },
-    /* bracelets: istənilən sayda şəkil; 4-dən çox olanda ox düyməsi növbəti 4-lüyü göstərir (dövrə vurur). Şəkil yerləri: fayl yolunu yaz (məs. "media/boutique/solarium.jpg"). Boş qalsa rəngli boş sahə görünür. */
-    images: { solarium: "media/card/solarium.webp", packages: "media/card/packages.webp", creams: "media/card/creams.webp", lovers: "media/card/lovers.webp", bracelets: ["media/qolbaq/qolbaq_1.webp", "media/qolbaq/qolbaq_2.webp", "media/qolbaq/qolbaq_3.webp", "media/qolbaq/qolbaq_4.webp", "media/qolbaq/qolbaq_5.webp", "media/qolbaq/qolbaq_6.webp"] },
-    /* Başlıq altı, blok yazıları və qalan sabit mətnlər (3 dildə). Sətir massivləri = ayrı sətirlər */
-    back: { az: "Geri", ru: "Назад", en: "Back" },
-    studio: { az: "SOLARİUM STUDİYASI &amp; BUTİK", ru: "СОЛЯРИЙ-СТУДИЯ И БУТИК", en: "SOLARIUM STUDIO &amp; BOUTIQUE" },
-    tiles: {
-      solarium: { az: "Solarium", ru: "Солярий", en: "Solarium" },
-      packages: { az: ["Paketlər", "və abonementlər"], ru: ["Пакеты", "и абонементы"], en: ["Packages", "&amp; Memberships"] },
-      creams: { az: ["Bronzlaşdırıcı", "kremlər"], ru: ["Кремы", "для загара"], en: ["Tanning", "Creams"] },
-      brand: "Devoted Creations",
-      lovers: ["MegaSun", "Lovers"],
-      loversSub: { az: "Qolbaq kolleksiyası", ru: "Коллекция браслетов", en: "Bracelet Collection" }
-    },
-    ml: { az: "ml", ru: "мл", en: "ml" },
-    script: { az: "Ürəyini daşı", ru: "Носи своё сердце", en: "Wear your heart" },
-    services: [
-      ["bag", { az: "Butik", ru: "Бутик", en: "Boutique" }, { az: "(Alo Yoga, Lululemon, On Cloud və s.)", ru: "(Alo Yoga, Lululemon, On Cloud и др.)", en: "(Alo Yoga, Lululemon, On Cloud, etc.)" }],
-      ["drink", { az: "Təravət", ru: "Освежись", en: "Refresh" }, { az: "(Təzə şirələr)", ru: "(Свежевыжатые соки)", en: "(Fresh juice)" }],
-      ["icecream", { az: "Dondurma", ru: "Мороженое", en: "Ice Cream" }, { az: "MegaSun-dan", ru: "от MegaSun", en: "by MegaSun" }],
-      ["cake", "Tiramisu Bar", { az: "(Catering)", ru: "(Кейтеринг)", en: "(Catering)" }],
-      ["caviar", { az: "Kürü Atelyesi", ru: "Икорное ателье", en: "Caviar Atelier" }, { az: "(Catering)", ru: "(Кейтеринг)", en: "(Catering)" }],
-      ["calendar", { az: "Tədbirlər", ru: "Мероприятия", en: "Events" }, { az: "& Özəl catering", ru: "& частный кейтеринг", en: "& Private Catering" }]
-    ]
-  },
   /* Siyahının altındakı əlaqə sətri. Doldurmaq üçün: contact: { address: "...", phone: "...", instagram: "@..." } */
   contact: null,
 
@@ -135,16 +86,19 @@ window.MENU_DATA = {
     notes: []
   },
   /* ---------- BAR (tək sütun, bu sırayla) ----------
+     group: {...} → bölmə başlığı (məs. Qəhvə), altındakı içkilər ona aiddir
      free: true  → qiymət əvəzinə "Pulsuz" yazılır
      preview: "media/X.png" → adın yanında "Bax" düyməsi çıxır, basanda afişa tam ekran açılır
      (Əlavə xidmətlərdə info: "media/X.png" → adın yanında "Info" düyməsi)
      price: null → qiymət hələ bilinmir, "—" göstərilir (real qiyməti yaz)    */
   drinks: [
-    { name: { az: "Çay",       ru: "Чай",       en: "Tea" },       free: true },
-    { name: { az: "Nescafe",   ru: "Нескафе",   en: "Nescafe" },   free: true },
-    { name: { az: "Red Bull",  ru: "Red Bull",  en: "Red Bull" },  price: 6 },
-    { name: "MegaSun Special", price: 5, preview: "media/ads/Ad8.webp" },
-    { name: { az: "Kök şirəsi", ru: "Морковный сок", en: "Carrot juice" }, price: 6, preview: "media/ads/Ad11.webp" }
+    { group: { az: "Qəhvə", ru: "Кофе", en: "Coffee" } },
+    { name: { az: "Amerikano", ru: "Американо", en: "Americano" }, price: 5 },
+    { name: { az: "Kapuçino", ru: "Капучино", en: "Cappuccino" }, price: 6 },
+    { name: { az: "Latte", ru: "Латте", en: "Latte" }, price: 7 },
+    { group: { az: "Təzə şirələr", ru: "Свежевыжатые соки", en: "Fresh juice" } },
+    { name: { az: "Kök şirəsi", ru: "Морковный сок", en: "Carrot juice" }, price: 7, preview: "media/ads/Ad11.webp" },
+    { name: { az: "Portağal şirəsi", ru: "Апельсиновый сок", en: "Orange juice" }, price: 7 }
   ],
   /* ---------- KREMLƏR (dairədə şəkil + ad; basanda məlumat). img: afişa, pos: dairədə şəklin şaquli yeri (%).
      fit: "photo" → şüşənin fotosu dairəyə tam sığdırılır (kənarları fotonun bulanıq fonu). feats istəyə bağlıdır ---------- */

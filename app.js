@@ -57,7 +57,7 @@
   function renderBar() {
     const price = (d) => (d.free ? `<span class="free">${t(D.ui.free)}</span>` : d.price == null ? "—" : money(d.price));
     return `<div class="cols bar"><div class="colx">` +
-      D.drinks.map((d) => row(t(d.name) + (d.preview ? pvBtn(d.preview) : ""), d.size || "", price(d))).join("") + `</div></div>`;
+      D.drinks.map((d) => d.group ? `<div class="grp">${t(d.group)}</div>` : row(t(d.name) + (d.preview ? pvBtn(d.preview) : ""), d.size || "", price(d))).join("") + `</div></div>`;
   }
   // kremlər: dairədə şəkil + ad; basanda məlumat pəncərəsi açılır
   function renderCreams() {
@@ -325,7 +325,7 @@
   }, 1000);
 
   /* ---------- AUTO UPDATE ---------- */
-  const WATCH = ["index.html", "data.js", "app.js", "style.css", "logo.svg", "boutique.js", "boutique.css"];
+  const WATCH = ["index.html", "data.js", "app.js", "style.css", "logo.svg"];
   let version = null, updatePending = false;
   async function checkUpdate() {
     try {
